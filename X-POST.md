@@ -2,9 +2,9 @@
 
 I put a ghost in a computer for #Hacksgiving.
 
-The House runs on a @flydotio Sprite: every folder is a room, every file is an object. Wren wanders, moves things and answers your notes.
+On a @flydotio Sprite, folders are rooms and files are objects. Wren moves things and answers your notes.
 
-Exorcise it and the Sprite rewinds its whole disk. It comes back anyway. Its diary is in GitHub.
+Exorcise it and the whole disk rewinds. It comes back anyway: its diary is in GitHub.
 
 https://the-house-b2ero.sprites.app
 
