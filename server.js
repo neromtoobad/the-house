@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import * as house from './lib/house.js';
 import * as ghost from './lib/ghost.js';
 import * as cp from './lib/checkpoints.js';
-import { readDiary, atticWhere } from './lib/attic.js';
+import { readDiary, atticWhere, atticLink } from './lib/attic.js';
 
 const PORT = Number(process.env.PORT || 8080);
 const TICK_MS = Number(process.env.GHOST_TICK_MS || 15000);
@@ -58,7 +58,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname === '/api/diary') {
-      return send(res, 200, { where: atticWhere(), diary: await readDiary() });
+      return send(res, 200, { where: atticWhere(), link: atticLink(), diary: await readDiary() });
     }
 
     if (url.pathname === '/api/note' && req.method === 'POST') {

@@ -158,7 +158,8 @@ $('exorcise').onclick = async () => {
 };
 
 $('open-diary').onclick = async () => {
-  const { where, diary } = await (await fetch('/api/diary')).json();
+  const { where, link, diary } = await (await fetch('/api/diary')).json();
+  if (link) { $('diary-link').href = `${link}/commits/main`; $('diary-link').hidden = false; }
   $('diary-where').textContent = `Stored in ${where}. An exorcism cannot reach it.`;
   $('diary-text').innerHTML = (diary || 'The diary is empty.').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => `<p>${escape(l.replace(/^- /, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('');
   $('diary-dialog').showModal();

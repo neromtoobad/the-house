@@ -50,7 +50,7 @@
     <p class="plan-foot">
       This drawing is read from the real disk every 3 seconds.
       <a href="/api/disk" target="_blank" rel="noopener">See the raw files</a> ·
-      <button class="link" id="open-diary">Read the ghost's diary (Box)</button>
+      <button class="link" id="open-diary">Read the ghost's diary (GitHub)</button>
     </p>
   </section>
 
@@ -74,7 +74,7 @@
     <section class="card exorcise">
       <h2>Exorcise the house</h2>
       <p>Rewinds this computer's whole disk to <em>the house before the haunting</em>. It is a real Sprite checkpoint restore: every note and moved object is undone, and the machine restarts.</p>
-      <p>The ghost keeps its diary in the attic, which is a Box folder outside the disk.</p>
+      <p>The ghost keeps its diary in the attic: a GitHub repo outside the disk. Every entry is a git commit.</p>
       <button id="exorcise" class="danger">Exorcise</button>
       <p class="hint" id="exo-msg"></p>
     </section>
@@ -104,6 +104,7 @@
 <dialog id="diary-dialog" class="paper diary">
   <h2>The ghost's diary</h2>
   <p class="hint" id="diary-where"></p>
+  <p class="hint"><a id="diary-link" href="#" target="_blank" rel="noopener" hidden>Open the attic on GitHub (commit history)</a></p>
   <div id="diary-text"></div>
   <form method="dialog"><button>Close</button></form>
 </dialog>

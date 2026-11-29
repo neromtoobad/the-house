@@ -1,7 +1,7 @@
 {
   "name": "the-house",
   "version": "0.1.0",
-  "description": "A haunted computer: a ghost agent lives on a Fly.io Sprite, its disk is the house, an exorcism is a real checkpoint restore, and its diary survives in Box.",
+  "description": "A haunted computer: a ghost agent lives on a Fly.io Sprite, its disk is the house, an exorcism is a real checkpoint restore, and its diary survives in a GitHub repo.",
   "type": "module",
   "private": true,
   "engines": { "node": ">=20" },
