@@ -83,6 +83,6 @@ Optional settings are listed in [.env.example](.env.example). None of them are s
 
 ## Built during Hacksgiving
 
-Built on Nov 29, 2026 with Claude Code (Anthropic). No code from earlier projects. The art in `public/art/` (rooms, attic, 20 objects, six Wren poses) was generated for this project the same day with Higgsfield (Nano Banana Pro plus background removal), then cropped and sliced locally. The art is only how files are drawn: which room Wren is in, which pose it shows and which objects stand where all come from the disk and the ghost's last real action. The first four commits (17:54) are pieces of one working session, committed separately; everything after that was committed as it was made.
+Built on Nov 29, 2026 with Claude Code (Anthropic). No code from earlier projects. The art in `public/art/` (rooms, attic, 20 objects, six Wren poses) was generated for this project the same day with Higgsfield (Nano Banana Pro plus background removal), then cropped and sliced locally. The art is only how files are drawn: which room Wren is in, which pose it shows and which objects stand where all come from the disk and the ghost's last real action. A few commits sit seconds apart because one change was split into separate commits (the first four at 17:54; art then UI; the live-check tool then its evidence). Everything was committed as it was made, never backdated.
 
 MIT licence.
