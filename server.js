@@ -30,7 +30,7 @@ async function body(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://house');
@@ -98,7 +98,7 @@ const server = http.createServer(async (req, res) => {
     // static
     const file = path.join(PUBLIC, url.pathname === '/' ? 'index.html' : path.normalize(url.pathname).replace(/^\/+/, ''));
     if (!file.startsWith(PUBLIC) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(res, 404, 'not found', 'text/plain');
-    res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
+    res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'cache-control': url.pathname.startsWith('/art/') ? 'public, max-age=86400' : 'no-cache' });
     fs.createReadStream(file).pipe(res);
   } catch (err) {
     send(res, /^refused/.test(err.message || '') ? 400 : 500, { error: err.message });
