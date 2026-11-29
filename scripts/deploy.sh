@@ -9,12 +9,26 @@ S="sprite"; command -v sprite >/dev/null || S="$HOME/.local/bin/sprite"
 
 ship_code() {
   echo "→ shipping code to $NAME:~/app"
-  tar czf - server.js package.json lib public scripts | $S exec -s "$NAME" -- bash -c 'mkdir -p ~/app && tar xzf - -C ~/app && ls ~/app'
+  tar czf - server.js package.json lib public scripts | $S exec -s "$NAME" --stdin -- bash -c 'mkdir -p ~/app && tar xzf - -C ~/app && ls ~/app'
+}
+
+reseal() {
+  # New clean save: the newest checkpoint with this comment is what an exorcism restores.
+  $S exec -s "$NAME" --no-stdin -- bash -lc '
+    bash ~/app/scripts/build-house.sh ~/house >/dev/null && rm -rf ~/house/.ghost
+    sprite-env services restart house --duration 3s >/dev/null; sleep 3
+    bash ~/app/scripts/build-house.sh ~/house >/dev/null
+    sprite-env checkpoints create --comment "the house before the haunting" | tail -1'
 }
 
 if [ "${1:-}" = "--code" ]; then
   ship_code
-  $S exec -s "$NAME" -- sprite-env services restart house --duration 5s
+  $S exec -s "$NAME" --no-stdin -- sprite-env services restart house --duration 5s
+  exit 0
+fi
+if [ "${1:-}" = "--reseal" ]; then
+  ship_code
+  reseal
   exit 0
 fi
 

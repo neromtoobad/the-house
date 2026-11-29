@@ -100,7 +100,16 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, async () => {
   console.log(`The House is open on :${PORT} (house at ${house.HOUSE})`);
-  try { await ghost.wake(); } catch (e) { console.error('wake failed:', e.message); }
+  let awake = false;
+  const tryWake = async () => {
+    try { await ghost.wake(); awake = true; }
+    catch (e) { ghost.note('error', `The ghost cannot wake: ${e.message}`); }
+  };
+  await tryWake();
   // The ghost only moves while someone is in the house. No visitors: the Sprite sleeps.
-  setInterval(() => { if (Date.now() - lastVisit < 30000) ghost.tick(); }, TICK_MS);
+  setInterval(() => {
+    if (Date.now() - lastVisit > 30000) return;
+    if (!awake) return tryWake();
+    ghost.tick();
+  }, TICK_MS);
 });
