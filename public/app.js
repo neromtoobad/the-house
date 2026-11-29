@@ -204,11 +204,23 @@ $('note-form').onsubmit = async (ev) => {
 $('exorcise').onclick = async () => {
   if (!confirm('Exorcise the house? This rewinds the whole disk of this computer to before the haunting, and restarts it.')) return;
   $('exorcise').disabled = true;
-  const res = await fetch('/api/exorcise', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: $('note-name').value }) });
-  const out = await res.json();
-  if (!res.ok) { $('exo-msg').textContent = out.error; $('exorcise').disabled = false; return; }
+  // Show the room going dark at once: Wren first commits this night to the attic.
   rewinding = { from: bootedAt, start: Date.now() };
   $('lights').hidden = false; $('lights').classList.remove('back');
+  $('lights-wren').src = '/art/wren/write.webp';
+  $('lights-big').textContent = 'Reading the rite…';
+  $('lights-msg').textContent = 'Wren is carrying tonight up to the attic on GitHub before the lights go.';
+  $('lights-time').textContent = '';
+  let out;
+  try {
+    const res = await fetch('/api/exorcise', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: $('note-name').value }) });
+    out = await res.json();
+    if (!res.ok) throw new Error(out.error);
+  } catch (e) {
+    $('lights').hidden = true; rewinding = null;
+    $('exo-msg').textContent = e.message; $('exorcise').disabled = false; return;
+  }
+  rewinding.start = Date.now();
   $('lights-wren').src = '/art/wren/rest.webp';
   $('lights-big').textContent = 'Lights out.';
   $('lights-msg').textContent = `The computer is restoring checkpoint ${out.checkpoint}: “the house before the haunting”.`;

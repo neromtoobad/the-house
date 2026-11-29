@@ -127,6 +127,7 @@ a { color: var(--ghost); }
 .wall { position: absolute; left: 26%; right: 4%; top: 7%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; z-index: 2; max-height: 48%; overflow: hidden; }
 .span6 .wall { left: 40%; }
 .span2 .wall { left: 5%; right: 5%; top: 31%; justify-content: center; }
+@media (max-width: 640px) { .span2 .wall { left: 26%; right: 4%; top: 7%; justify-content: flex-end; } .span2 .note { max-width: min(48cqw, 190px); } }
 .span2 .note { max-width: 46%; font-size: clamp(11px, 5.4cqw, 15px); padding: 6px 7px 5px; }
 .note { position: relative; border: 0; text-align: left; max-width: min(48cqw, 190px); padding: 9px 10px 7px; font: 600 clamp(12px, 5.2cqw, 17px)/1.05 var(--hand); color: #3b2c22; background: #fff9e8; box-shadow: 0 4px 10px rgba(0,0,0,.28); transform: rotate(-2deg); transition: transform .2s; }
 .note:nth-child(2n) { transform: rotate(2.5deg); }
@@ -205,3 +206,17 @@ dialog::backdrop { background: rgba(30,22,18,.45); backdrop-filter: blur(3px); }
 #diary-text { max-height: 50vh; overflow: auto; margin: 12px 0 16px; clear: both; }
 #diary-text p { font: 600 19px/1.2 var(--hand); margin: 0 0 10px; color: #3d3470; }
 #diary-text b { font: 500 11px var(--mono); color: var(--ink-3); display: block; }
+
+/* ---------- phones: one room per row, a smaller attic ---------- */
+@media (max-width: 640px) {
+  .storeys { padding: 7px; gap: 7px; }
+  .room.span2, .room.span3 { grid-column: span 6; }
+  .attic { width: 92%; }
+  .attic-label { top: 60%; width: 70%; }
+  .attic-label span { display: none; }
+  .attic-label b { font-size: 15px; }
+  .attic-diary { right: 6%; bottom: 5%; font-size: 11px; padding: 5px 9px; }
+  .attic-floor { left: 12%; right: 46%; }
+  .bubble { max-width: 170px; font-size: 15px; }
+  .lights-big { font-size: 36px; }
+}

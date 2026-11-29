@@ -10,7 +10,7 @@
 
 ## How it works
 
-1. The page draws the floor plan from the real disk every 3 seconds (`find ~/house -type f`, as JSON).
+1. The page draws the house from the real disk every 3 seconds (`find ~/house -type f`, as JSON). Each folder is a lit dollhouse room; each file stands on its floor as a 3D object, and notes are pinned to the wall.
 2. While someone is watching, Wren takes a turn every 15 s. A model, reached through a **Sprites connector**, picks one action: wander, move, write, creak, hide, bring back or rest. The code checks the action and then does it to real files. Each feed line shows the shell command it amounts to.
 3. **Leave a note** in any room. It becomes `~/house/<room>/note-from-<you>-xxxx.txt`. When Wren gets to that room it writes an answer file next to it.
 4. **Exorcise.** First, Wren copies the whole house to the attic as a past night and writes the diary entry "Someone is reading the rite". Then `sprite-env checkpoints restore` rewinds the disk to *the house before the haunting*. The Sprite restarts, and every note and moved object is gone.
@@ -42,7 +42,7 @@
 | Past nights are read from the attic only by `night-<n>` ids | [`lib/attic.js:163`](lib/attic.js#L163), [`server.js:41`](server.js#L41) |
 | No API keys on the Sprite: every outside call goes through the Sprites gateway | `grep -rn "api_key\|Authorization" lib server.js` finds nothing |
 
-`npm test` runs 7 tests (house safety, moves, exorcism return, past-night snapshot) with no network.
+`npm test` runs 8 tests (house safety, moves, exorcism return, past-night snapshot, attic reconcile) with no network.
 
 ## Judging criteria
 
@@ -66,7 +66,7 @@ The event has no written criteria, only two hard rules. Both are met:
 You need a Fly.io account with Sprites and the `sprite` CLI (`sprite login`).
 
 ```bash
-npm test                      # 7 tests, no network
+npm test                      # 8 tests, no network
 bash scripts/build-house.sh ./.dev/house && npm run dev   # local: attic in ./.dev/attic, http://localhost:8080
 bash scripts/deploy.sh        # create the Sprite, build the house, service on 8080, clean checkpoint, public URL
 ```
@@ -83,6 +83,6 @@ Optional settings are listed in [.env.example](.env.example). None of them are s
 
 ## Built during Hacksgiving
 
-Built on Nov 29, 2026 with Claude Code (Anthropic). No code from earlier projects. The first four commits (17:54) are pieces of one working session, committed separately; everything after that was committed as it was made.
+Built on Nov 29, 2026 with Claude Code (Anthropic). No code from earlier projects. The art in `public/art/` (rooms, attic, 20 objects, six Wren poses) was generated for this project the same day with Higgsfield (Nano Banana Pro plus background removal), then cropped and sliced locally. The art is only how files are drawn: which room Wren is in, which pose it shows and which objects stand where all come from the disk and the ghost's last real action. The first four commits (17:54) are pieces of one working session, committed separately; everything after that was committed as it was made.
 
 MIT licence.
