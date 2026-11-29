@@ -5,7 +5,7 @@
 - **Live:** https://the-house-b2ero.sprites.app (no sign-in; the Sprite sleeps when nobody is there and wakes on your first request)
 - **Raw disk:** https://the-house-b2ero.sprites.app/api/disk
 - **Judges, 2 minutes:** [JUDGES.md](JUDGES.md) · live check: `node tools/check-live.mjs`
-- **Video:** coming before the deadline
+- **Video (86 s):** https://x.com/NeromStudio/status/2127172028029387120
 - **Built for:** Fly.io Hacksgiving 2026 (Nov 23–29). All code was written on Nov 29, 2026.
 
 ## How it works
