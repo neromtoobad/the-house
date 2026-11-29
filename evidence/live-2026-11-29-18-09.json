@@ -1,0 +1,86 @@
+{
+  "base": "https://the-house-b2ero.sprites.app",
+  "at": "2026-11-29T18:09:22.664Z",
+  "results": [
+    {
+      "claim": "The floor plan is read from real folders and files",
+      "ok": true,
+      "detail": "8 rooms, 21 objects"
+    },
+    {
+      "claim": "/api/disk lists the same files as plain paths",
+      "ok": true,
+      "detail": "21 files"
+    },
+    {
+      "claim": "The ghost acts through a model reached via a Sprites connector",
+      "ok": true,
+      "detail": "meta:muse-spark-1.3: touch ~/house/library/atlas.txt"
+    },
+    {
+      "claim": "A real Sprite checkpoint named \"the house before the haunting\" exists",
+      "ok": true,
+      "detail": "v7 at 2026-11-29T18:05:00.538948461Z"
+    },
+    {
+      "claim": "The diary lives in a GitHub repo via the Sprites GitHub connector",
+      "ok": true,
+      "detail": "GitHub repo neromtoobad/the-house-attic via the Sprites GitHub connector"
+    },
+    {
+      "claim": "The diary records exorcisms the ghost survived",
+      "ok": true,
+      "detail": "2 entries, attic count 2"
+    },
+    {
+      "claim": "A past night can be walked through, read back from the attic",
+      "ok": true,
+      "detail": "night-2, by second visitor, rewound to v7"
+    },
+    {
+      "claim": "Bad night ids are refused",
+      "ok": true,
+      "detail": "HTTP 400"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "v8",
+      "comment": "pre-restore 2026-11-29 18:06:24.877429488 +0000 UTC m=+2353.708479836",
+      "created": "2026-11-29T18:06:24.924537785Z"
+    },
+    {
+      "id": "v7",
+      "comment": "the house before the haunting",
+      "created": "2026-11-29T18:05:00.538948461Z"
+    },
+    {
+      "id": "v6",
+      "comment": "pre-restore 2026-11-29 18:02:51.852531643 +0000 UTC m=+2140.680382619",
+      "created": "2026-11-29T18:02:51.885380181Z"
+    },
+    {
+      "id": "v5",
+      "comment": "the house before the haunting",
+      "created": "2026-11-29T17:57:37.794865656Z"
+    },
+    {
+      "id": "v3",
+      "comment": "the house before the haunting",
+      "created": "2026-11-29T17:21:40.014342813Z"
+    },
+    {
+      "id": "v2",
+      "comment": "the house before the haunting",
+      "created": "2026-11-29T17:20:28.866942254Z"
+    },
+    {
+      "id": "v1",
+      "comment": "initial checkpoint",
+      "created": "2026-11-29T17:15:48.379801928Z"
+    }
+  ],
+  "nights": [
+    "night-2"
+  ]
+}
