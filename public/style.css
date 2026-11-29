@@ -116,3 +116,4 @@ dialog::backdrop { background: rgba(20,18,14,.35); }
 #obj-text { white-space: pre-wrap; font: 16px/1.5 var(--serif); margin: 0 0 16px; }
 .diary #diary-text { font-family: var(--hand); font-size: 20px; line-height: 1.35; max-height: 60vh; overflow: auto; margin: 10px 0 16px; }
 .diary #diary-text p { margin: 0 0 8px; }
+.hint.small { font-size: 12px; margin-top: 10px; }

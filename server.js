@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import * as house from './lib/house.js';
 import * as ghost from './lib/ghost.js';
 import * as cp from './lib/checkpoints.js';
-import { readDiary, atticWhere, atticLink } from './lib/attic.js';
+import { readDiary, atticWhere, atticLink, listNights, readNight } from './lib/attic.js';
 
 const PORT = Number(process.env.PORT || 8080);
 const TICK_MS = Number(process.env.GHOST_TICK_MS || 15000);
@@ -39,8 +39,13 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api/house') {
       const at = url.searchParams.get('at');
-      const rooms = at ? house.readHouse(cp.houseAt(at)) : house.readHouse();
-      return send(res, 200, { at: at || 'now', rooms, ghost: ghost.state(), bootedAt: BOOTED, serverNow: Date.now() });
+      if (at) {
+        // A past night, read back from the attic on GitHub.
+        const night = await readNight(at);
+        const now = ghost.state();
+        return send(res, 200, { at, night: { id: night.id, by: night.by, at: night.at, rewoundTo: night.rewoundTo }, rooms: night.rooms, ghost: { ...now, room: night.ghostRoom, events: night.events }, bootedAt: BOOTED, serverNow: Date.now() });
+      }
+      return send(res, 200, { at: 'now', rooms: house.readHouse(), ghost: ghost.state(), bootedAt: BOOTED, serverNow: Date.now() });
     }
 
     if (url.pathname === '/api/disk') {
@@ -51,10 +56,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname === '/api/nights') {
-      let list = [];
-      try { list = await cp.listCheckpoints(); } catch (e) { return send(res, 200, { nights: [], error: e.message }); }
-      const mounted = new Set(cp.mountedCheckpoints());
-      return send(res, 200, { nights: list.map((c) => ({ ...c, visitable: mounted.has(c.id) })) });
+      // Nights the ghost carried up to the attic, plus the Sprite's own checkpoints.
+      const [nights, checkpoints] = await Promise.all([
+        listNights().catch(() => []),
+        cp.listCheckpoints().catch(() => []),
+      ]);
+      return send(res, 200, { nights, checkpoints });
     }
 
     if (url.pathname === '/api/diary') {
@@ -94,7 +101,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
     fs.createReadStream(file).pipe(res);
   } catch (err) {
-    send(res, err.message?.startsWith('refused') ? 400 : 500, { error: err.message });
+    send(res, /^refused/.test(err.message || '') ? 400 : 500, { error: err.message });
   }
 });
 

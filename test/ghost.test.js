@@ -35,3 +35,17 @@ test('waking after an exorcism counts it and leaves a true note', async () => {
   assert.equal(s.attic.exorcisms, 2);
   assert.ok(s.events.some((e) => e.kind === 'return'));
 });
+
+test('starting an exorcism copies the whole house up to the attic as a past night', async () => {
+  const attic = await import('../lib/attic.js');
+  fs.writeFileSync(path.join(process.env.HOUSE_DIR, 'kitchen/note-from-tester-zz.txt'), 'hello');
+  await ghost.markExorcism('v3', 'tester');
+  assert.deepEqual(await attic.listNights(), ['night-3']);
+  const night = await attic.readNight('night-3');
+  assert.equal(night.by, 'tester');
+  assert.equal(night.rewoundTo, 'v3');
+  const kitchen = night.rooms.find((r) => r.room === 'kitchen');
+  assert.ok(kitchen.objects.some((o) => o.name === 'note-from-tester-zz.txt' && o.text === 'hello'));
+  await assert.rejects(attic.readNight('../attic'), /bad night id/);
+  await ghost.clearExorcism();
+});

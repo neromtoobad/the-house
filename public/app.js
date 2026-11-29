@@ -110,18 +110,21 @@ async function refresh() {
 
 async function loadNights() {
   const res = await fetch('/api/nights');
-  const { nights, error } = await res.json();
+  const { nights = [], checkpoints = [] } = await res.json();
   const ul = $('nights');
-  if (error) { ul.innerHTML = `<li class="hint">${escape(error)}</li>`; return; }
-  ul.innerHTML = nights.slice().reverse().map((n) => `<li><button ${n.visitable ? '' : 'disabled'} data-id="${escape(n.id)}"><span class="id">${escape(n.id)}</span>${escape(n.comment || 'automatic save')}${n.visitable ? '' : ' · not mounted'}</button></li>`).join('') || '<li class="hint">No saved nights yet.</li>';
+  const walk = nights.slice().reverse().map((id) => `<li><button data-id="${escape(id)}"><span class="id">${escape(id)}</span>the house as it was just before exorcism #${escape(id.split('-')[1])}</button></li>`).join('');
+  ul.innerHTML = walk || '<li class="hint">No exorcisms yet, so no past nights. The first one will be saved here.</li>';
   ul.querySelectorAll('button[data-id]').forEach((b) => b.onclick = () => visit(b.dataset.id, b.textContent));
+  $('checkpoints').textContent = checkpoints.length
+    ? `Sprite checkpoints on this machine: ${checkpoints.map((c) => `${c.id} (${c.comment || 'automatic'})`).join(', ')}.`
+    : '';
 }
 
 function visit(id, text) {
   at = id;
   document.body.classList.add('past');
   $('pastbar').hidden = false;
-  $('past-label').textContent = `You are walking through a saved copy of the disk: ${text}. Read-only.`;
+  $('past-label').textContent = `You are walking through ${id}: ${text.replace(id, '').trim()}. Read back from the attic on GitHub. Read-only.`;
   refresh();
 }
 $('back-to-now').onclick = () => { at = null; document.body.classList.remove('past'); $('pastbar').hidden = true; refresh(); };
