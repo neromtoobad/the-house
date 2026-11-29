@@ -197,6 +197,11 @@ select:focus, input:focus, textarea:focus { outline: 2px solid #cfc6ff; border-c
 
 /* ---------- dialogs ---------- */
 dialog.paper { border: 0; border-radius: 20px; padding: 24px; max-width: min(560px, 92vw); background: #fffaf1; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+dialog.confirm { text-align: center; max-width: min(440px, 92vw); }
+dialog.confirm img { width: 96px; height: auto; display: block; margin: -4px auto 6px; }
+dialog.confirm h2 { margin: 0 0 8px; }
+dialog.confirm p { margin: 0 0 18px; color: #5b4a40; line-height: 1.5; }
+dialog.confirm .row { display: flex; gap: 10px; justify-content: center; }
 dialog::backdrop { background: rgba(30,22,18,.45); backdrop-filter: blur(3px); }
 #obj-img { display: block; height: 120px; margin: 0 auto 10px; filter: drop-shadow(0 8px 8px rgba(0,0,0,.25)); }
 .obj-path { font: 12px var(--mono); color: var(--ink-3); margin: 0 0 8px; }

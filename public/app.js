@@ -201,8 +201,11 @@ $('note-form').onsubmit = async (ev) => {
   refresh();
 };
 
-$('exorcise').onclick = async () => {
-  if (!confirm('Exorcise the house? This rewinds the whole disk of this computer to before the haunting, and restarts it.')) return;
+// Ask in the page (a native confirm() would freeze the house behind it).
+$('exorcise').onclick = () => { $('exo-confirm').showModal(); };
+$('exo-confirm').addEventListener('close', () => { if ($('exo-confirm').returnValue === 'yes') exorcise(); });
+
+async function exorcise() {
   $('exorcise').disabled = true;
   // Show the room going dark at once: Wren first commits this night to the attic.
   rewinding = { from: bootedAt, start: Date.now() };
@@ -238,7 +241,7 @@ $('exorcise').onclick = async () => {
       }
     } catch {}
   }, 500);
-};
+}
 
 $('open-diary').onclick = async () => {
   const { where, link, diary } = await (await fetch('/api/diary')).json();
