@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The House — a haunted computer</title>
+<meta name="description" content="A ghost lives in this computer. Every folder is a room, every file is an object. Exorcise it and the whole disk rewinds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Caveat:wght@500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>The House</h1>
+    <p class="lede">A ghost lives in this computer. Every folder is a room and every file is an object. Watch it move things, leave it a note, or exorcise it.</p>
+  </div>
+  <dl class="stats" id="stats">
+    <div><dt>Ghost</dt><dd id="s-where">waking…</dd></div>
+    <div><dt>Exorcisms survived</dt><dd id="s-exo">–</dd></div>
+    <div><dt>Times the house woke</dt><dd id="s-wakes">–</dd></div>
+    <div><dt>In the attic</dt><dd id="s-attic">–</dd></div>
+  </dl>
+</header>
+
+<div id="pastbar" class="pastbar" hidden>
+  <span id="past-label"></span>
+  <button id="back-to-now" class="link">Back to tonight</button>
+</div>
+
+<main class="layout">
+  <section class="plan-wrap" aria-label="Floor plan">
+    <div class="plan" id="plan"></div>
+    <div class="ghost" id="ghost" aria-label="The ghost">
+      <svg viewBox="0 0 120 140" aria-hidden="true">
+        <defs>
+          <radialGradient id="g" cx="40%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".6" stop-color="#e7e4f7"/>
+            <stop offset="1" stop-color="#b9b2e6"/>
+          </radialGradient>
+        </defs>
+        <path d="M60 6c28 0 48 22 48 52v62c0 6-7 9-11 4l-9-10-10 12c-3 4-9 4-12 0l-6-8-6 8c-3 4-9 4-12 0l-10-12-9 10c-4 5-11 2-11-4V58C12 28 32 6 60 6z" fill="url(#g)" stroke="#6f66b8" stroke-width="2.5"/>
+        <ellipse cx="45" cy="56" rx="7" ry="10" fill="#2b2650"/>
+        <ellipse cx="75" cy="56" rx="7" ry="10" fill="#2b2650"/>
+        <ellipse cx="60" cy="82" rx="8" ry="6" fill="#2b2650" opacity=".75"/>
+      </svg>
+      <span class="ghost-name">Wren</span>
+    </div>
+    <p class="plan-foot">
+      This drawing is read from the real disk every 3 seconds.
+      <a href="/api/disk" target="_blank" rel="noopener">See the raw files</a> ·
+      <button class="link" id="open-diary">Read the ghost's diary (Box)</button>
+    </p>
+  </section>
+
+  <aside class="side">
+    <section class="card feed-card">
+      <h2>What just happened</h2>
+      <ol class="feed" id="feed"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Leave a note</h2>
+      <form id="note-form">
+        <label>Room <select id="note-room" required></select></label>
+        <label>Your name <input id="note-name" maxlength="20" placeholder="a visitor"></label>
+        <label>Note <textarea id="note-text" maxlength="280" rows="3" required placeholder="Who are you?"></textarea></label>
+        <button type="submit">Leave it in the room</button>
+        <p class="hint" id="note-msg">The note becomes a real file in that room. The ghost reads it when it gets there.</p>
+      </form>
+    </section>
+
+    <section class="card exorcise">
+      <h2>Exorcise the house</h2>
+      <p>Rewinds this computer's whole disk to <em>the house before the haunting</em>. It is a real Sprite checkpoint restore: every note and moved object is undone, and the machine restarts.</p>
+      <p>The ghost keeps its diary in the attic, which is a Box folder outside the disk.</p>
+      <button id="exorcise" class="danger">Exorcise</button>
+      <p class="hint" id="exo-msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Past nights</h2>
+      <p class="hint">Saved copies of the whole disk. The newest ones can be walked through, read-only.</p>
+      <ul class="nights" id="nights"><li class="hint">Loading…</li></ul>
+    </section>
+  </aside>
+</main>
+
+<div class="lights" id="lights" hidden>
+  <div>
+    <p class="lights-big">Lights out.</p>
+    <p id="lights-msg">The computer is rewinding its disk to before the haunting.</p>
+    <p class="lights-time" id="lights-time"></p>
+  </div>
+</div>
+
+<dialog id="obj-dialog" class="paper">
+  <p class="obj-path" id="obj-path"></p>
+  <pre id="obj-text"></pre>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="diary-dialog" class="paper diary">
+  <h2>The ghost's diary</h2>
+  <p class="hint" id="diary-where"></p>
+  <div id="diary-text"></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
