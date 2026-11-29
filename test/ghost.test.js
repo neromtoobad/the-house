@@ -71,3 +71,13 @@ test('attic writes run one at a time, so overlapping diary entries are all kept'
   const diary = await attic.readDiary();
   for (const w of ['one', 'two', 'three', 'four', 'five']) assert.match(diary, new RegExp(`overlap ${w}`));
 });
+
+test('the attic holds at most 4 things, so the house never empties out', async () => {
+  const objs = ['kitchen/kettle.txt', 'kitchen/bread-knife.txt', 'library/atlas.txt', 'library/candle.txt', 'parlour/piano.txt', 'parlour/portrait.txt'];
+  let refused = null;
+  for (const o of objs) {
+    try { await ghost.act({ type: 'hide', object: o }); } catch (e) { refused = e.message; break; }
+  }
+  assert.match(refused || '', /attic is full/);
+  assert.equal(ghost.state().attic.hidden.length, ghost.MAX_HIDDEN);
+});

@@ -35,14 +35,15 @@
 |---|---|
 | The model never touches the disk directly. It returns JSON, and `act()` validates every action against rooms and objects that exist | [`lib/ghost.js:161`](lib/ghost.js#L161) |
 | Paths cannot leave the house (`../` and absolute paths are refused) | [`lib/house.js:13-16`](lib/house.js#L13-L16), test in [`test/house.test.js`](test/house.test.js) |
-| The ghost can leave at most 14 notes until the next exorcism wipes them | [`lib/ghost.js:174`](lib/ghost.js#L174) |
+| The ghost can leave at most 14 notes until the next exorcism wipes them | [`lib/ghost.js:175`](lib/ghost.js#L175) |
+| The attic holds at most 4 hidden objects, so the house never empties out (the model is told, and the code refuses a fifth) | [`lib/ghost.js:188`](lib/ghost.js#L188), test in [`test/ghost.test.js`](test/ghost.test.js) |
 | Exorcism is a real checkpoint restore, rate-limited to one per 2 min and refused for 20 s after boot | [`server.js:84-93`](server.js#L84-L93) |
 | A night is copied to the attic before the rewind; the exorcism is marked pending | [`lib/ghost.js:285-297`](lib/ghost.js#L285-L297) |
 | After the restart the ghost counts the exorcism and writes a true foyer note (the model's text is used only if it states the right number) | [`lib/ghost.js:257-283`](lib/ghost.js#L257-L283), test in [`test/ghost.test.js`](test/ghost.test.js) |
 | Past nights are read from the attic only by `night-<n>` ids | [`lib/attic.js:163`](lib/attic.js#L163), [`server.js:41`](server.js#L41) |
 | No API keys on the Sprite: every outside call goes through the Sprites gateway | `grep -rn "api_key\|Authorization" lib server.js` finds nothing |
 
-`npm test` runs 8 tests (house safety, moves, exorcism return, past-night snapshot, attic reconcile) with no network.
+`npm test` runs 10 tests (house safety, moves, exorcism return, past-night snapshot, attic reconcile, serialized attic writes, the 4-item attic cap) with no network.
 
 ## Judging criteria
 
@@ -66,7 +67,7 @@ The event has no written criteria, only two hard rules. Both are met:
 You need a Fly.io account with Sprites and the `sprite` CLI (`sprite login`).
 
 ```bash
-npm test                      # 8 tests, no network
+npm test                      # 10 tests, no network
 bash scripts/build-house.sh ./.dev/house && npm run dev   # local: attic in ./.dev/attic, http://localhost:8080
 bash scripts/deploy.sh        # create the Sprite, build the house, service on 8080, clean checkpoint, public URL
 ```
