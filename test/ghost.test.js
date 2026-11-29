@@ -12,6 +12,8 @@ process.env.ATTIC_DIR = path.join(dir, 'attic');
 process.env.SPRITES_GATEWAY = 'http://127.0.0.1:9';
 execFileSync('bash', ['scripts/build-house.sh', process.env.HOUSE_DIR]);
 fs.mkdirSync(process.env.ATTIC_DIR, { recursive: true });
+// The music box is up in the attic, so it is not in the nursery.
+fs.unlinkSync(path.join(process.env.HOUSE_DIR, 'upstairs/nursery/music-box.txt'));
 // What the server writes to the attic right before it rewinds the disk:
 fs.writeFileSync(path.join(process.env.ATTIC_DIR, 'attic.json'), JSON.stringify({
   exorcisms: 1, wakes: 4, hidden: [{ name: 'music-box.txt', room: 'upstairs/nursery' }],
@@ -48,4 +50,17 @@ test('starting an exorcism copies the whole house up to the attic as a past nigh
   assert.ok(kitchen.objects.some((o) => o.name === 'note-from-tester-zz.txt' && o.text === 'hello'));
   await assert.rejects(attic.readNight('../attic'), /bad night id/);
   await ghost.clearExorcism();
+});
+
+test('a rewind that puts a hidden object back clears it from the attic', async () => {
+  const attic = await import('../lib/attic.js');
+  const a = JSON.parse(fs.readFileSync(path.join(process.env.ATTIC_DIR, 'attic.json'), 'utf8'));
+  a.hidden = [{ name: 'kettle.txt', room: 'kitchen' }];
+  fs.writeFileSync(path.join(process.env.ATTIC_DIR, 'attic.json'), JSON.stringify(a));
+  fs.mkdirSync(path.join(process.env.ATTIC_DIR, 'hidden'), { recursive: true });
+  fs.writeFileSync(path.join(process.env.ATTIC_DIR, 'hidden/kettle.txt'), 'kettle');
+  await ghost.wake(); // kitchen/kettle.txt exists in the house again
+  assert.deepEqual(ghost.state().attic.hidden, []);
+  assert.equal(await attic.unstash('kettle.txt'), null);
+  assert.ok(ghost.state().events.some((e) => /let go of its attic copy/.test(e.text)));
 });
