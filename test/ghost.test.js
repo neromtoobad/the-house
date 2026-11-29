@@ -64,3 +64,10 @@ test('a rewind that puts a hidden object back clears it from the attic', async (
   assert.equal(await attic.unstash('kettle.txt'), null);
   assert.ok(ghost.state().events.some((e) => /let go of its attic copy/.test(e.text)));
 });
+
+test('attic writes run one at a time, so overlapping diary entries are all kept', async () => {
+  const attic = await import('../lib/attic.js');
+  await Promise.all(['one', 'two', 'three', 'four', 'five'].map((w) => attic.appendDiary(`overlap ${w}`)));
+  const diary = await attic.readDiary();
+  for (const w of ['one', 'two', 'three', 'four', 'five']) assert.match(diary, new RegExp(`overlap ${w}`));
+});

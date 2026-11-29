@@ -86,8 +86,8 @@ const server = http.createServer(async (req, res) => {
       if (Date.now() - lastExorcism < EXORCISM_COOLDOWN_MS) return send(res, 429, { error: 'The house was just rewound. Give it two minutes.' });
       if (Date.now() - BOOTED < 20000) return send(res, 429, { error: 'The house is still waking up.' });
       const clean = await cp.cleanCheckpoint();
-      lastExorcism = Date.now();
       await ghost.markExorcism(clean, String(name || '').slice(0, 30));
+      lastExorcism = Date.now();
       send(res, 202, { ok: true, checkpoint: clean, note: 'Lights out. The Sprite is restoring its disk and restarting.' });
       setTimeout(() => cp.restore(clean).catch(async (e) => { console.error(e); await ghost.clearExorcism(); }), 800);
       return;
