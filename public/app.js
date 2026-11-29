@@ -176,8 +176,9 @@ async function loadNights() {
   ul.innerHTML = nights.slice().reverse().map((id) => `<li><button data-id="${escape(id)}"><span class="id">${escape(id)}</span>The house just before exorcism #${escape(id.split('-')[1])}</button></li>`).join('')
     || '<li class="hint">No exorcisms yet, so no past nights. The first one will be saved here.</li>';
   ul.querySelectorAll('button[data-id]').forEach((b) => b.onclick = () => visit(b.dataset.id));
+  const clean = checkpoints.find((c) => c.comment === 'the house before the haunting');
   $('checkpoints').textContent = checkpoints.length
-    ? `Sprite checkpoints on this machine: ${checkpoints.map((c) => `${c.id} (${c.comment || 'automatic'})`).join(', ')}.`
+    ? `This Sprite holds ${checkpoints.length} disk checkpoints. An exorcism restores ${clean ? clean.id : 'the clean one'}, “the house before the haunting”.`
     : '';
 }
 
